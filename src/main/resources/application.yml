@@ -1,0 +1,52 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: ai-mall
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:mall}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+mall:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-to-at-least-32-characters}
+    expire-seconds: ${JWT_EXPIRE_SECONDS:86400}
+  rocketmq:
+    enabled: ${ROCKETMQ_ENABLED:false}
+    name-server: ${ROCKETMQ_NAME_SERVER:localhost:9876}
+    transaction-topic: ${ROCKETMQ_TRANSACTION_TOPIC:mall-order-transaction}
+  ai:
+    enabled: ${AI_ENABLED:false}
+    api-key: ${DEEPSEEK_API_KEY:sk-0093d8bdcd8f4d7188ce0ce5263f0db0}
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com/v4}
+    model: ${DEEPSEEK_MODEL:deepseek-v4-flash}
+    temperature: ${DEEPSEEK_TEMPERATURE:0.3}
+    timeout-seconds: ${DEEPSEEK_TIMEOUT_SECONDS:30}
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAME_SERVER:localhost:9876}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
