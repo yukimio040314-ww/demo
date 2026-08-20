@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Mall
 
 基于 Spring Boot、MyBatis-Plus、Redis、RocketMQ、Vue 3、LangChain4j 和 DeepSeek 的电商交易平台。
@@ -19,3 +20,6 @@
 
 演示账号密码均为 `123456`，正式环境必须替换种子密码和 JWT Secret。
 
+=======
+# demo
+>>>>>>> 4f4380465a6fff9c3c6e21b6878959c78125363d
